@@ -2,20 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Humanoid Robots Edge Toward Practical Deployment</title>
-
-  <!-- Intentionally NOT responsive -->
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
+  <!-- Off-canvas drawer overlay -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- Off-canvas drawer navigation -->
+  <nav class="drawer-nav" id="drawerNav">
+    <button class="drawer-close" aria-label="Close menu">&times;</button>
+    <a href="index.html" class="active">Home</a>
+    <a href="page2.html">Science</a>
+    <a href="page3.html">Physics</a>
+  </nav>
+
   <div class="page">
     <!-- NAVBAR -->
     <div class="navbar">
       <span class="brand">Industrial Tech Brief</span>
-      <a href="index.html">Home</a>
-      <a href="page2.html">Science</a>
-      <a href="page3.html">Physics</a>
+      <span class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="page2.html">Science</a>
+        <a href="page3.html">Physics</a>
+      </span>
+      <button class="hamburger" aria-label="Open menu">&#9776;</button>
     </div>
 
     <!-- HEADER -->
@@ -33,37 +46,35 @@
 
         <div class="callout">
           <strong>Reality check:</strong><br>
-          Most deployments today are trial runs with human oversight. Claims of near-term “replacement” of human labor are marketing, not engineering.
+          Most deployments today are trial runs with human oversight. Claims of near-term "replacement" of human labor are marketing, not engineering.
         </div>
 
         <h3>Image Slots</h3>
 
         <figure class="keep-together">
-          <img class="inline-img" src="/images/robotManufactor.jpg" alt="Humanoid robots in industrial setting (placeholder image)">
+          <img class="inline-img" src="images/robotManufactor.jpg" alt="Humanoid robots in industrial setting (placeholder image)">
           <figcaption>Factory humanoid or warehouse robot.</figcaption>
         </figure>
 
         <figure class="keep-together">
-          <img class="inline-img" src="/images/RobotTestFloor.jpg" alt="Factory floor placeholder image">
+          <img class="inline-img" src="images/RobotTestFloor.jpg" alt="Factory floor placeholder image">
           <figcaption>Factory floor testing environment.</figcaption>
         </figure>
 
         <figure class="keep-together">
-          <img class="inline-img" src="/images/teleport.jpg" alt="Teleoperation placeholder image">
+          <img class="inline-img" src="images/teleport.jpg" alt="Teleoperation placeholder image">
           <figcaption>teleoperation / remote supervision concept.</figcaption>
         </figure>
 
         <div class="meta">
-          
+
         </div>
       </aside>
 
-      <!-- MAIN ARTICLE
-           IMPORTANT FIX: margin-right reserves space for the floated sidebar so text does not hide underneath it.
-      -->
-      <main class="article" style="margin-right: 360px;">
+      <!-- MAIN ARTICLE -->
+      <main class="article">
         <figure>
-          <img class="hero-img" src="/images/RobotWorker.jpg" alt="Humanoid robots (placeholder image)">
+          <img class="hero-img" src="images/RobotWorker.jpg" alt="Humanoid robots (placeholder image)">
           <figcaption>
             Humanoid robots are moving from demos to limited factory trials, but most still require human oversight.
           </figcaption>
@@ -146,7 +157,7 @@
           <p>
             China appears particularly well positioned in this space. Its dense manufacturing ecosystem enables rapid prototyping
             and deployment, and factories are generally more willing to accept experimental systems. Government policy has also
-            played a role, with “embodied intelligence” identified as a national research priority.
+            played a role, with "embodied intelligence" identified as a national research priority.
           </p>
 
           <h2>Risk, Safety, and the Limits of Autonomy</h2>
@@ -191,5 +202,7 @@
       © 2026 Industrial Tech Brief — Humanoid Robotics
     </footer>
   </div>
+
+  <script src="menu.js"></script>
 </body>
 </html>

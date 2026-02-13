@@ -8,12 +8,26 @@ body {
   color: #111;
 }
 
+/* FIX #1: Replaced fixed width: 1100px with max-width pattern
+   so the page shrinks naturally on smaller screens. */
 .page {
-  width: 1100px;
+  max-width: 1100px;
+  width: 100%;
   margin: 0 auto;
   background: #fff;
   box-shadow: 0 6px 18px rgba(0,0,0,0.12);
   min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* =========================
+   Media overflow prevention baseline
+   All images/video/SVG scale down, never overflow.
+   ========================= */
+img, video, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* =========================
@@ -24,13 +38,23 @@ body {
   color: #fff;
   padding: 14px 22px;
   border-bottom: 4px solid #c7a34b;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
 .navbar .brand {
-  display: inline-block;
   font-size: 20px;
   font-weight: bold;
   margin-right: 28px;
+}
+
+/* Desktop nav links — pushed to the right */
+.navbar .nav-links {
+  display: flex;
+  margin-left: auto;
+  gap: 4px;
 }
 
 .navbar a {
@@ -39,10 +63,129 @@ body {
   margin-right: 18px;
   font-size: 14px;
   padding: 6px 10px;
+  border-radius: 3px;
+  transition: background 0.2s;
 }
 
-.navbar a:hover {
-  background: rgba(255,255,255,0.12);
+/* Active page indicator */
+.navbar a.active,
+.drawer-nav a.active {
+  border-bottom: 2px solid #c7a34b;
+}
+
+/* DESKTOP DESIGN: More prominent hover/focus styling on nav links */
+.navbar a:hover,
+.navbar a:focus {
+  background: rgba(199, 163, 75, 0.35);
+  outline: none;
+}
+
+.navbar a:focus-visible {
+  outline: 2px solid #c7a34b;
+  outline-offset: 2px;
+}
+
+/* Hamburger button — hidden on desktop/tablet */
+.hamburger {
+  display: none;
+  background: none;
+  border: 2px solid #c7a34b;
+  color: #fff;
+  font-size: 24px;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-left: auto;
+  line-height: 1;
+}
+
+.hamburger:focus-visible {
+  outline: 2px solid #c7a34b;
+  outline-offset: 2px;
+}
+
+/* =========================
+   Off-canvas drawer (phone only — activated via media query)
+   ========================= */
+.drawer-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.drawer-overlay.visible {
+  opacity: 1;
+}
+
+.drawer-nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 260px;
+  max-width: 80vw;
+  height: 100%;
+  background: #1a1a1a;
+  z-index: 1000;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+}
+
+.drawer-nav .drawer-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+  align-self: flex-end;
+  margin: 0 16px 16px 0;
+  padding: 4px 10px;
+  line-height: 1;
+}
+
+.drawer-nav .drawer-close:focus-visible {
+  outline: 2px solid #c7a34b;
+  outline-offset: 2px;
+}
+
+.drawer-nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 16px 24px;
+  font-size: 18px;
+  border-bottom: 1px solid #333;
+  transition: background 0.2s;
+}
+
+.drawer-nav a:hover,
+.drawer-nav a:focus {
+  background: rgba(199, 163, 75, 0.25);
+  outline: none;
+}
+
+.drawer-nav a:focus-visible {
+  outline: 2px solid #c7a34b;
+  outline-offset: -2px;
+}
+
+/* When .nav-open is toggled on <body>, slide drawer in and lock scroll */
+body.nav-open {
+  overflow: hidden;
+}
+
+body.nav-open .drawer-nav {
+  transform: translateX(0);
+}
+
+body.nav-open .drawer-overlay {
+  display: block;
+  opacity: 1;
 }
 
 /* =========================
@@ -55,7 +198,10 @@ header {
 
 h1 {
   margin: 0 0 6px 0;
-  font-size: 34px;
+  /* DESKTOP DESIGN: Larger headline with letter-spacing */
+  font-size: 38px;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
 }
 
 .dek {
@@ -65,18 +211,21 @@ h1 {
 
 /* =========================
    Main content layout
+   FIX #2: Replaced float sidebar with flexbox.
+   Sidebar and article sit side-by-side on desktop, stack on smaller screens.
    ========================= */
 .content {
   padding: 22px 28px 30px 28px;
-  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
 }
 
 .sidebar {
-  float: right;
-  width: 320px;
-  margin-left: 22px;
-  border-left: 1px solid #e2e2e2;
-  padding-left: 18px;
+  /* Sidebar appears first (left) on desktop, matching HTML order */
+  flex: 0 0 300px;
+  border-right: 1px solid #e2e2e2;
+  padding-right: 18px;
 }
 
 .sidebar h3 {
@@ -95,17 +244,20 @@ h1 {
 
 /* =========================
    Images
+   FIX #3: Removed fixed heights from hero-img and inline-img.
+   They now scale naturally using aspect-ratio as a suggestion
+   and max-width:100% from the baseline rule.
    ========================= */
 .hero-img {
   width: 100%;
-  height: 180px;
+  aspect-ratio: 16 / 5;
   object-fit: cover;
   border: 1px solid #ddd;
 }
 
 .inline-img {
   width: 100%;
-  height: 140px;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border: 1px solid #ddd;
   margin-bottom: 8px;
@@ -117,20 +269,22 @@ figcaption {
 }
 
 /* =========================
-   Article columns
+   Article
+   FIX: Removed margin-right: 360px; — flexbox handles the layout now.
    ========================= */
 .article {
-  margin-right: 360px; /* 320 sidebar + ~40 for gap/border */
+  flex: 1 1 0;
+  min-width: 0;
 }
 
-   .article-body {
+.article-body {
   column-count: 2;
   column-gap: 34px;
   column-rule: 1px solid #e6e6e6;
   font-size: 16px;
-  line-height: 1.62;
+  /* DESKTOP DESIGN: Increased line-height for readability */
+  line-height: 1.72;
   margin-top: 14px;
-  column-count: 2;
 }
 
 .article-body h2 {
@@ -149,12 +303,161 @@ figcaption {
   break-inside: avoid;
 }
 
+/* FIX #4: Inline images with width/height attributes must scale.
+   The global img rule handles max-width:100%/height:auto,
+   but we also zero out any HTML-attribute dimensions. */
+.article-body img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #ddd;
+  margin: 8px 0;
+}
+
 /* =========================
    Footer
+   DESKTOP DESIGN: Increased padding for whitespace
    ========================= */
 footer {
-  padding: 14px 28px 20px 28px;
+  padding: 20px 28px 26px 28px;
   border-top: 1px solid #ddd;
   font-size: 12px;
   color: #666;
+}
+
+/* =============================================================
+   TABLET BREAKPOINT — around 768px
+   Content-driven: at ~768px the two-column article text becomes
+   too cramped and the sidebar crowds the article.
+   ============================================================= */
+@media (max-width: 768px) {
+  /* TABLET LAYOUT: Stack into single column (Option A) */
+  .content {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    flex: 1 1 auto;
+    border-right: none;
+    padding-right: 0;
+    /* TABLET DESIGN: Sidebar gets a bottom border + background to stand out */
+    border-bottom: 2px solid #c7a34b;
+    padding-bottom: 16px;
+    margin-bottom: 8px;
+    background: #faf8f2;
+    padding: 16px;
+    border-radius: 4px;
+  }
+
+  /* FIX #5: Collapse two-column article to single column */
+  .article-body {
+    column-count: 1;
+  }
+
+  .article {
+    flex: 1 1 auto;
+  }
+
+  /* TABLET DESIGN: Smaller h1 for tighter screens */
+  h1 {
+    font-size: 28px;
+  }
+
+  /* TABLET DESIGN: Reduce header/footer spacing */
+  header {
+    padding: 18px 20px 8px 20px;
+  }
+
+  .content {
+    padding: 18px 20px 24px 20px;
+  }
+
+  footer {
+    padding: 14px 20px 18px 20px;
+  }
+}
+
+/* =============================================================
+   PHONE BREAKPOINT — 480px
+   Content-driven: at ~480px the navbar text wraps awkwardly,
+   images need full-bleed width, and tap targets must be larger.
+   ============================================================= */
+@media (max-width: 480px) {
+  /* Show hamburger, hide inline nav links */
+  .hamburger {
+    display: block;
+  }
+
+  .navbar .nav-links {
+    display: none;
+  }
+
+  .navbar {
+    padding: 10px 14px;
+  }
+
+  /* PHONE DESIGN: Center the main title */
+  h1 {
+    text-align: center;
+    font-size: 22px;
+  }
+
+  .dek {
+    text-align: center;
+    font-size: 14px;
+  }
+
+  /* PHONE DESIGN: Increase spacing between sections */
+  header {
+    padding: 14px 14px 8px 14px;
+  }
+
+  .content {
+    padding: 14px 14px 20px 14px;
+    gap: 18px;
+  }
+
+  footer {
+    padding: 12px 14px 16px 14px;
+    text-align: center;
+  }
+
+  /* PHONE DESIGN: Larger tap targets for links */
+  .navbar a {
+    padding: 10px 14px;
+    font-size: 16px;
+  }
+
+  /* PHONE DESIGN: Increase tap target on drawer links */
+  .drawer-nav a {
+    padding: 18px 24px;
+    font-size: 20px;
+  }
+
+  /* PHONE DESIGN: Simplify sidebar borders/shadows */
+  .sidebar {
+    border-radius: 0;
+    padding: 14px;
+  }
+
+  /* PHONE DESIGN: Increase spacing in article body */
+  .article-body {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .article-body h2 {
+    font-size: 17px;
+    margin: 22px 0 10px 0;
+  }
+
+  .article-body p {
+    margin: 0 0 16px 0;
+  }
+
+  /* PHONE DESIGN: Adjust navbar height / brand size */
+  .navbar .brand {
+    font-size: 17px;
+    margin-right: 0;
+  }
 }

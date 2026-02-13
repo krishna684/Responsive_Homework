@@ -2,19 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Some Dogs Can Pick Up New Words Simply by Listening In</title>
-
-  <!-- Intentionally NOT responsive -->
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
+  <!-- Off-canvas drawer overlay -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- Off-canvas drawer navigation -->
+  <nav class="drawer-nav" id="drawerNav">
+    <button class="drawer-close" aria-label="Close menu">&times;</button>
+    <a href="index.html">Home</a>
+    <a href="page2.html" class="active">Science</a>
+    <a href="page3.html">Physics</a>
+  </nav>
+
   <div class="page">
     <div class="navbar">
       <span class="brand">Industrial Tech Brief</span>
-      <a href="index.html">Home</a>
-      <a href="page2.html">Science</a>
-      <a href="page3.html">Physics</a>
+      <span class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="page2.html" class="active">Science</a>
+        <a href="page3.html">Physics</a>
+      </span>
+      <button class="hamburger" aria-label="Open menu">&#9776;</button>
     </div>
 
     <header>
@@ -32,16 +45,16 @@
         <div class="callout">
           <strong>Imaginge</strong><br>
           dog interacting with toys or owner conversation. More play means smarter dog <br>
-         
+
         </div>
 
         <figure class="keep-together">
-          <img class="inline-img" src="/images/DogToy.jpg" alt="Dog toys placeholder">
+          <img class="inline-img" src="images/DogToy.jpg" alt="Dog toys placeholder">
           <figcaption>dog familiar with multiple toys.</figcaption>
         </figure>
 
         <figure class="keep-together">
-          <img class="inline-img" src="/images/DogHuman.jpg" alt="Dog and owner placeholder">
+          <img class="inline-img" src="images/DogHuman.jpg" alt="Dog and owner placeholder">
           <figcaption> dog observing human interaction.</figcaption>
         </figure>
 
@@ -53,7 +66,7 @@
       <!-- Main article -->
       <main class="article">
         <figure>
-          <img class="hero-img" src="/images/DogTrick.jpg" alt="Dog language learning placeholder">
+          <img class="hero-img" src="images/DogTrick.jpg" alt="Dog language learning placeholder">
           <figcaption>
             Certain dogs demonstrate the ability to learn object names by observing human conversation.
           </figcaption>
@@ -61,7 +74,7 @@
 
         <div class="article-body">
           <p>
-            Anyone who has ever spelled out “walk” or “treat” in front of a dog knows that dogs are far more attentive to
+            Anyone who has ever spelled out "walk" or "treat" in front of a dog knows that dogs are far more attentive to
             human speech than we often give them credit for. New research now suggests that a subset of dogs can go even
             further—learning the name of a completely unfamiliar object simply by overhearing humans talk about it.
           </p>
@@ -81,7 +94,7 @@
           <h2>Learning Through Social Observation</h2>
           <p>
             The study focused on dogs already known to recognize the names of multiple objects. Researchers observed how
-            these animals responded when two humans discussed a novel toy while the dog watched quietly nearby. The toy’s
+            these animals responded when two humans discussed a novel toy while the dog watched quietly nearby. The toy's
             name was embedded naturally in conversation, without commands or gestures directed at the dog.
           </p>
 
@@ -96,8 +109,9 @@
             on shared attention and social awareness.
           </p>
 
-          <h2>Why Most Dogs Don’t Do This</h2>
-          <div><img src="/images/DogPlaying.jpg" width="150" height="100" alt=""></div>
+          <h2>Why Most Dogs Don't Do This</h2>
+          <!-- FIX #4: Removed inline width/height attributes so images scale responsively -->
+          <div><img src="images/DogPlaying.jpg" alt=""></div>
           <p>
             Understanding how many words a dog actually knows is more complicated than it sounds. Commands are usually
             paired with tone, posture, or gestures, making it difficult to determine whether a dog is responding to a
@@ -105,13 +119,13 @@
           </p>
 
           <p>
-            Most dogs can learn that “fetch” means “bring something back,” but distinguishing between individual object
+            Most dogs can learn that "fetch" means "bring something back," but distinguishing between individual object
             names requires a far higher level of precision. Only a very small number of dogs reliably demonstrate this
             ability.
           </p>
 
           <p>
-            These high-performing animals are often described as “gifted word learners.” While many come from working
+            These high-performing animals are often described as "gifted word learners." While many come from working
             breeds, researchers have also identified such abilities in mixed-breed dogs. Owners typically do not train
             them deliberately; vocabulary is acquired gradually through everyday interaction.
           </p>
@@ -129,7 +143,8 @@
           </p>
 
           <h2>Not Your Average Pet</h2>
-           <div><img src="/images/BorderCollie.jpg" width="150" height="100" alt=""></div>
+          <!-- FIX #4: Removed inline width/height attributes so images scale responsively -->
+           <div><img src="images/BorderCollie.jpg" alt=""></div>
           <p>
             This ability is not widespread. When typical household dogs were tested using the same methods, researchers
             found no comparable learning effect. Incidental word learning appears limited to a small cognitive elite.
@@ -159,5 +174,7 @@
       © 2026 Industrial Tech Brief — Science & Cognition
     </footer>
   </div>
+
+  <script src="menu.js"></script>
 </body>
 </html>
